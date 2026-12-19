@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>샌프란꼬 폰 미리보기</title>
+<title>마쓰야마꼬 폰 미리보기</title>
 <!-- Dev-only: shows ../index.html inside phone-sized frames. Open with Live Preview in VS Code. -->
 <style>
 :root{--bg:#1B2229;--panel:#252E36;--ink:#E6ECF0;--ink-2:#9AA8B3;--line:#33404B;--bezel:#0B0F12;--app-top:#13212C;--app-bottom:#FFFFFF;--app-bg:#ECF0F2}
@@ -57,7 +57,7 @@ const DEVICES = {
 };
 const DEFAULT_DEV = 'iphone16pro';
 const SCREENS = [['places', '장소'], ['map', '지도'], ['plan', '일정'], ['courses', '코스'], ['info', '도구']];
-const KEY = 'sfguide-phone-preview';
+const KEY = 'mtguide-phone-preview';
 let st = {dev:DEFAULT_DEV, land:false, both:false, screen:'places'};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
 if (!DEVICES[st.dev]) st.dev = DEFAULT_DEV;

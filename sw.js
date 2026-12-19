@@ -1,7 +1,7 @@
 // Bump this when you deploy changes so installed copies pick up the new version.
-const VERSION = 'sf-guide-v10';
+const VERSION = 'mt-guide-v1';
 // Map tiles live in their own cache so they survive version bumps; capped to keep storage small.
-const TILES = 'sf-tiles-v1';
+const TILES = 'mt-tiles-v1';
 const TILE_MAX = 800;
 const CORE = [
   './', './index.html', './manifest.webmanifest',

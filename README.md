@@ -1,27 +1,29 @@
-# 샌프란꼬 (Sanfrankko)
+# 마쓰야마꼬 (Matsuyamakko)
 
-A San Francisco travel guide that installs to your phone's home screen like an app (PWA). No app store needed: just share the link.
+A Matsuyama (Ehime, Japan) travel guide that installs to your phone's home screen like an app (PWA). No app store needed: just share the link.
 
-**Live:** https://js0kor.github.io/sf-guide/
+**Live:** https://js0kor.github.io/sf-guide/ (the repository started as a San Francisco guide; that version lives in the git history)
 
 ## Features
-- Interactive map with places, categories, and distances from the hotel and conference venue
-- High-tide map toggle: NOAA flood extent for the next high tide, plus tide times
+- Interactive map with places, categories, and distances from the hotel and Dogo Onsen
 - Reopens where you left off after a trip to Google Maps
-- Suggested 3-day itinerary and a custom route planner
-- Running and cycling routes, plus bike and scooter rental info
-- Tip calculator with a live USD→KRW exchange rate, emergency contacts, and a packing checklist
+- Suggested 4-night / 5-day itinerary and a custom route planner
+- Walking, running and cycling routes (including the Shimanami Kaido), plus bike rental info
+- Price calculator for Japan's consumption tax (10% / 8%, tax-included or not) with a live JPY→KRW rate
+- Local time with today's sunrise and sunset (for sunset spots like Shimonada Station)
+- Emergency contacts, onsen etiquette, transport fares, weather, and a packing checklist
 - Group expense splitting: log who paid what and get the minimal set of transfers to settle up
 - Trip dates with a D-day countdown and today's suggested itinerary
-- Changeable hotel location (search by name/address or use current location)
+- Changeable hotel location (search by name or use current location)
 - Install prompt for iPhone and Android
-- Works offline once opened (map data is embedded in the page)
+- Works offline once opened (coastline, parks and rivers are embedded in the page)
 
 ## Files
 - `index.html`: the app (map data embedded)
 - `manifest.webmanifest`: app name, icons, and full-screen settings
 - `sw.js`: service worker for offline caching
 - `icons/`: home screen icons (`icon.svg` is the vector source)
+- `.claude/`: Claude Code project setup (instructions, checker hook, fact-checker agent, release and add-place skills)
 
 ## Install on your phone
 - **iPhone:** open the link in Safari → Share → "Add to Home Screen"
@@ -40,12 +42,20 @@ Then open http://localhost:8765.
 
 Alternative: the **Live Preview** extension with `.vscode/phone.html` shows several phone frames side by side.
 
+## Checks
+```
+bun .claude/hooks/check-app.js           # syntax and data integrity
+bun .claude/hooks/check-app.js --strict  # also flags leftover San Francisco wording
+```
+In Claude Code the first one runs automatically after every edit to the app files.
+
 ## Updating
-After editing `index.html`, bump `VERSION` in `sw.js` (e.g. `sf-guide-v4` → `sf-guide-v5`) and push. Installed copies pick up the new version the next time they open.
+After editing `index.html`, bump `VERSION` in `sw.js` (e.g. `mt-guide-v1` → `mt-guide-v2`) and push. Installed copies pick up the new version the next time they open.
 
 If the home screen icon or name doesn't update on a phone, remove the app from the home screen and add it again.
 
 ## Notes
 - Favorites, visited places, routes, checklists, and expenses are saved on each device only (no cross-device sync).
 - Hotel search uses OpenStreetMap Nominatim; exchange rates come from open.er-api.com.
+- Offline map shapes © OpenStreetMap contributors.
 - The app UI is in Korean.
