@@ -28,10 +28,10 @@
   --ok:#1B7646; --ok-soft:#E0F2E7; --warn:#8F5B00; --warn-soft:#FAEFD7; --bad:#B21F38; --bad-soft:#FBE3E7; --mute:#5C6975; --mute-soft:#E9EEF1;
   --top-bg:#13212C; --top-ink:#F3F6F8; --top-ink-2:#A8B6C1; --top-chip:#223442; --top-line:#2B3E4D;
   --cat-base:#13212C; --cat-onsen:#B0306A; --cat-food:#C2421D; --cat-sight:#1F5EAE; --cat-shop:#7E37B3; --cat-mart:#1B7A49; --cat-photo:#9C650F;
-  --water:#C3DAE9; --land:#F4F2EC; --park:#CBE1C0; --hood:#CFC8B8; --river:#A9CBE0; --label:#56616B;
+  --water:#C3DAE9; --land:#F4F2EC; --park:#CBE1C0; --hood:#CFC8B8; --river:#A9CBE0; --label:#3E4954;
   --c-walk:#BE3D1C; --c-walk2:#B0306A; --c-run1:#0D8A66; --c-run2:#2C67C7; --c-bike1:#D0571E;
   --attr-bg:rgba(255,255,255,.82); --map-halo:#FAF7F2; --glass:rgba(255,255,255,.78); --glass-line:rgba(255,255,255,.9); --pin-ring:#FFFFFF; --star:#C98A00;
-  --tile-filter:saturate(.8) contrast(.97); --case-op:.9; --case-w:11px; --course-w:5px; --route-case-w:8px;
+  --tile-filter:saturate(.9) contrast(1.06); --case-op:.9; --case-w:11px; --course-w:5px; --route-case-w:8px;
   --shadow:0 1px 2px rgba(19,33,44,.06),0 6px 18px rgba(19,33,44,.08);
   --shadow-lg:0 10px 30px rgba(19,33,44,.18);
   --f-sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
@@ -130,8 +130,8 @@ button{cursor:pointer}
 #planSeg button{padding-inline:7px;font-size:.84rem}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
 .panel h3{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
-.eyebrow{font-family:var(--f-mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.note{font-size:.85rem;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.eyebrow{font-size:.875rem;font-weight:700;color:var(--ink-3)}
+.note{font-size:.9rem;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .note.warn{background:var(--warn-soft);border-color:transparent;color:var(--ink)}
 .note.bad{background:var(--bad-soft);border-color:transparent;color:var(--ink)}
 .view{padding-block:16px 28px}
@@ -177,20 +177,19 @@ button{cursor:pointer}
 .is-base .pin-num{border-radius:9px}
 .card-title{flex:1;min-width:0}
 .card-title h3{font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
-.card-title .sub{font-size:.84rem;color:var(--ink-2);margin-top:1px}
+.card-title .sub{font-size:.875rem;color:var(--ink-2);margin-top:1px}
 .card-flags{display:flex;gap:4px;flex:none}
 .flag-btn{width:44px;height:44px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink-3);display:grid;place-items:center}
 .flag-btn:hover{background:var(--surface-2);color:var(--ink)}
 .flag-btn.fav[aria-pressed="true"]{color:var(--star)}
 .flag-btn.fav[aria-pressed="true"] .ico{fill:currentColor}
 .flag-btn.visit[aria-pressed="true"]{color:var(--ok);background:var(--ok-soft)}
-.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dist{display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;color:var(--ink-2);font-weight:500;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.dist{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;color:var(--ink-2);font-weight:500;white-space:nowrap}
 .dist b{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
-.dist + .dist::before{content:"·";color:var(--ink-3);margin-right:4px}
 .must{font-size:.92rem;color:var(--ink)}
 .must b{font-weight:700;color:var(--accent);margin-right:6px;font-size:.8125rem;letter-spacing:.04em}
-.caution-line{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;background:var(--bad-soft);color:var(--ink);border-radius:10px;padding:8px 10px}
+.caution-line{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;background:var(--bad-soft);color:var(--ink);border-radius:10px;padding:8px 10px}
 .caution-line .ico{color:var(--bad);margin-top:2px}
 .actions{display:flex;flex-wrap:wrap;gap:6px}
 .actions .btn{flex:1 1 auto}
@@ -199,7 +198,7 @@ button{cursor:pointer}
 .more-btn[aria-expanded="true"] .ico{transform:rotate(180deg)}
 .details{display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);padding-top:12px}
 .details dl{margin:0;display:grid;gap:10px}
-.details dt{font-size:.8125rem;font-weight:700;color:var(--ink-3);letter-spacing:.05em}
+.details dt{font-size:.875rem;font-weight:700;color:var(--ink-3)}
 .details dd{margin:2px 0 0;font-size:.92rem;color:var(--ink);line-height:1.65}
 .details dd.tip{background:var(--warn-soft);border-radius:10px;padding:9px 11px}
 .details .actions .btn{flex:1 1 calc(50% - 6px)}
@@ -245,12 +244,12 @@ button{cursor:pointer}
 .pin-cluster{display:flex;align-items:baseline;justify-content:center;gap:1px;width:100%;height:100%;line-height:28px;border-radius:99px;background:var(--ink);color:var(--surface);border:2px solid var(--pin-ring);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 18%,transparent),0 4px 10px rgba(10,20,30,.35);font-family:var(--f-mono);font-weight:700;font-size:14px;transition:transform .15s}
 .pin-cluster small{font-family:var(--f-sans);font-size:11px;font-weight:600;opacity:.8}
 .pin-wrap:hover .pin-cluster{transform:scale(1.08)}
-.mk-end{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-family:var(--f-mono);font-size:10px;font-weight:700;color:#fff;background:var(--ok);border:2px solid var(--pin-ring);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.mk-end{display:grid;place-items:center;width:100%;height:100%;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:var(--ok);border:2px solid var(--pin-ring);box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .mk-end.e{background:var(--ink);color:var(--surface)}
 .map-label-wrap{background:none;border:0;pointer-events:none}
-.map-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:700;color:var(--label);letter-spacing:.06em;text-shadow:0 0 2px var(--map-halo),0 0 4px var(--map-halo),0 0 6px var(--map-halo);pointer-events:none}
+.map-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--label);letter-spacing:.04em;text-shadow:0 0 2px var(--map-halo),0 0 4px var(--map-halo),0 0 6px var(--map-halo);pointer-events:none}
 .map-label.water{color:var(--bay);font-style:italic;font-weight:600;letter-spacing:.14em;font-size:12px}
-.map-label.big{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 4px 14px rgba(10,20,30,.16);text-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.map-label.big{font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 4px 14px rgba(10,20,30,.16);text-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .map-label.hood{display:none}
 .leaflet-container[data-z="mid"] .map-label.hood,.leaflet-container[data-z="near"] .map-label.hood{display:block}
 .leaflet-container[data-z="hi"] .map-label.big,.leaflet-container[data-z="hi"] .map-label.water{display:none}
@@ -270,7 +269,7 @@ button{cursor:pointer}
 .layer-panel label{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500}
 .layer-panel input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent)}
 .layer-panel select{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:1rem;padding:0 8px}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:.8125rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:.875rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:50% 50% 50% 2px;transform:rotate(-45deg);background:var(--c);flex:none}
 .legend i.sq{border-radius:3px;transform:none;background:var(--accent)}
@@ -315,14 +314,14 @@ button{cursor:pointer}
 .stop-body{flex:1;min-width:0}
 .stop-name{border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:1rem;color:var(--ink)}
 .stop-name:hover{color:var(--accent)}
-.stop-sub{font-size:.82rem;color:var(--ink-2)}
+.stop-sub{font-size:.875rem;color:var(--ink-2)}
 .check{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--ink-2);flex:none;min-height:44px;cursor:pointer}
 .check input{width:20px;height:20px;accent-color:var(--ok)}
-.leg{display:flex;align-items:center;gap:10px;padding:8px 0 8px 28px;position:relative;font-size:.85rem;color:var(--ink-2);flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:10px;padding:8px 0 8px 28px;position:relative;font-size:.9rem;color:var(--ink-2);flex-wrap:wrap}
 .leg::before{content:"";position:absolute;left:28px;top:0;bottom:0;border-left:2px dotted var(--line-2)}
 .leg .leg-mode{margin-left:16px;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
 .leg .leg-mode .num{font-weight:600}
-.leg .hint{flex-basis:100%;margin-left:16px;font-size:.8125rem;color:var(--ink-3)}
+.leg .hint{flex-basis:100%;margin-left:16px;font-size:.875rem;color:var(--ink-2)}
 .leg .go{margin-left:auto}
 .route-item{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 10px}
 .route-item .t{flex:1;min-width:0}
@@ -347,10 +346,22 @@ button{cursor:pointer}
 .guide-list li.good::before{background:var(--ok)}
 .guide-list li.bad::before{background:var(--bad)}
 .guide-list b{font-weight:700}
+.steps{margin:4px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-size:.92rem;line-height:1.55}
+.steps a{color:var(--bay);font-weight:600}
+/* Year-end panel: one place per row, dates right-aligned so the eye can scan down them. */
+.ny-h{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:.95rem;font-weight:700}
+.ny-h::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--line-2)}
+.ny-h.bad::before{background:var(--bad)}
+.ny-h.good::before{background:var(--ok)}
+.ny-rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ny-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.ny-rows b{flex:none;max-width:55%;text-align:right;font-weight:700}
+.ny-h.bad + .ny-rows b{color:var(--bad)}
+.ny-h.good + .ny-rows b{color:var(--ok)}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;align-items:start}
 .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field label,.field .lbl{font-size:.8125rem;font-weight:600;color:var(--ink-3)}
+.field label,.field .lbl{font-size:.875rem;font-weight:600;color:var(--ink-3)}
 .field input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0 12px;font-size:1rem;font-family:var(--f-mono);min-width:0;width:100%}
 .field input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 .field.full{grid-column:1/-1}
@@ -363,7 +374,7 @@ button{cursor:pointer}
 .contact:last-child{border-bottom:0}
 .contact .t{flex:1;min-width:0}
 .contact strong{display:block;font-size:.93rem}
-.contact small{display:block;font-size:.8125rem;color:var(--ink-2)}
+.contact small{display:block;font-size:.875rem;color:var(--ink-2)}
 .contact .tel{font-family:var(--f-mono);font-weight:600;font-size:.95rem;user-select:all;color:var(--ink)}
 .checklist{display:flex;flex-direction:column;gap:2px;margin-top:10px}
 .checklist label{display:flex;align-items:flex-start;gap:10px;padding:8px 4px;border-radius:8px;font-size:.92rem;cursor:pointer}
@@ -383,13 +394,13 @@ button{cursor:pointer}
 .minimap .mm-line.dash{stroke-dasharray:1 7}
 .minimap .mm-dot{fill:var(--k,var(--accent));stroke:var(--pin-ring);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .minimap .mm-dot.e{fill:var(--ink)}
-.minimap text{fill:var(--surface);font-family:var(--f-mono);font-weight:700;text-anchor:middle;dominant-baseline:central}
+.minimap text{fill:var(--surface);font-weight:700;text-anchor:middle;dominant-baseline:central}
 .mm-btn,.mm-wrap{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:12px}
 .mm-btn:hover .minimap{border-color:var(--line-2)}
 .mm-hint{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-line);color:var(--ink);font-size:.8125rem;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .day-head .mm-btn,.day-head .mm-wrap{max-width:560px}
 .toast .minimap{width:min(78vw,300px);margin:8px auto 0;border-color:transparent}
-.src{font-size:.8125rem;color:var(--ink-3);line-height:1.7}
+.src{font-size:.875rem;color:var(--ink-3);line-height:1.7}
 .src a{color:var(--bay)}
 
 /* ---------- Press feedback ---------- */
@@ -467,8 +478,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .tz-strip > .ico{color:var(--ink-3)}
 .tz-strip b{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
 .tz-strip small{font-size:.8125rem;color:var(--ink-3)}
-.tz-strip p{flex-basis:100%;font-size:.8125rem;color:var(--ink-3)}
-.panel .sub-h{font-size:.8125rem;font-weight:700;color:var(--ink-3);margin:16px 0 6px}
+.tz-strip p{flex-basis:100%;font-size:.875rem;color:var(--ink-3)}
+.panel .sub-h{font-size:.875rem;font-weight:700;color:var(--ink-3);margin:16px 0 6px}
 .field select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0 10px;font-size:1rem;min-width:0;width:100%;color:var(--ink)}
 .field input[type="text"],.field input[type="date"]{font-family:inherit}
 .row-inline{display:flex;gap:8px;align-items:flex-end}
@@ -586,7 +597,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="filters">
           <div class="search">
             <svg class="ico"><use href="#i-search"/></svg>
-            <input id="q" type="search" placeholder="장소·메뉴·키워드 (예: 다이메시, 온천, 예약)" autocomplete="off" enterkeyhint="search" aria-label="장소 검색">
+            <input id="q" type="search" placeholder="장소·메뉴 검색 (예: 온천, 다이메시)" autocomplete="off" enterkeyhint="search" aria-label="장소 검색">
             <button type="button" class="clear" id="qClear" hidden aria-label="검색어 지우기"><svg class="ico"><use href="#i-x"/></svg></button>
           </div>
           <div class="cat-chips" id="catChips" aria-label="카테고리"></div>
@@ -638,6 +649,7 @@ button,a{-webkit-tap-highlight-color:transparent}
               </label>
               <label><input type="checkbox" id="routeChk" checked> 내 동선 선 표시</label>
               <div class="legend" id="legend"></div>
+              <a class="btn sm" id="myMapsGo2" target="_blank" rel="noopener" hidden><svg class="ico sm"><use href="#i-ext"/></svg>구글 지도에서 모든 장소 보기</a>
               <p style="font-size:.8125rem;color:var(--ink-3)">위치와 구역은 개략적입니다. 실제 길찾기는 구글 지도 기준으로 하세요.</p>
             </div>
           </div>
@@ -666,7 +678,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <section class="view" id="view-plan" hidden aria-label="일정과 동선" tabindex="-1">
     <div class="wrap plan-wrap">
       <div class="view-head">
-        <p class="eyebrow">Itinerary</p>
+        <p class="eyebrow">일정</p>
         <h2>추천 4박 5일 코스와 내 동선</h2>
         <p>구간마다 이동 수단과 길찾기 버튼이 있습니다. 폰 구글맵은 경유지를 3곳까지만 받기 때문에, 긴 동선은 자동으로 나눠서 엽니다.</p>
       </div>
@@ -680,7 +692,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <section class="view" id="view-courses" hidden aria-label="걷기·러닝·자전거" tabindex="-1">
     <div class="wrap">
       <div class="view-head">
-        <p class="eyebrow">Walk · Run · Ride</p>
+        <p class="eyebrow">코스</p>
         <h2>걷기·러닝·자전거 코스와 대여 가이드</h2>
         <p>성과 도고를 걸어서 도는 산책 코스, 숙소 근처 러닝 코스, 시마나미 카이도 자전거 당일치기입니다. [지도에 표시]를 누르면 지도에 경로가 그려집니다.</p>
       </div>
@@ -726,12 +738,13 @@ button,a{-webkit-tap-highlight-color:transparent}
   <section class="view" id="view-info" hidden aria-label="정보와 도구" tabindex="-1">
     <div class="wrap">
       <div class="view-head">
-        <p class="eyebrow">Tools · Safety</p>
+        <p class="eyebrow">도구·안전</p>
         <h2>현지 도구와 생활 정보</h2>
         <p>가격 계산, 일몰 시각, 긴급 연락처, 교통 요금, 온천 매너처럼 현장에서 바로 쓰는 것들을 모았습니다.</p>
       </div>
       <nav class="jump" aria-label="도구 바로가기">
         <button type="button" data-act="jump" data-target="#nyPanel"><svg class="ico sm"><use href="#i-cal"/></svg>연말연시</button>
+        <button type="button" data-act="jump" data-target="#gmapPanel"><svg class="ico sm"><use href="#i-map"/></svg>구글 지도</button>
         <button type="button" data-act="jump" data-target="#calcPanel"><svg class="ico sm"><use href="#i-calc"/></svg>계산기</button>
         <button type="button" data-act="jump" data-target="#expPanel"><svg class="ico sm"><use href="#i-calc"/></svg>정산</button>
         <button type="button" data-act="jump" data-target="#contactPanel"><svg class="ico sm"><use href="#i-phone"/></svg>연락처</button>
@@ -752,9 +765,25 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="panel wide" id="nyPanel">
           <h3><svg class="ico"><use href="#i-cal"/></svg>연말연시(12/29~1/3) 영업 체크</h3>
           <p class="note" style="margin-top:6px">이번 여행은 일본의 설 연휴와 겹칩니다. 작은 식당과 시설은 12/31~1/3에 쉬거나 시간을 줄이는 곳이 많으니, 가기 전날 구글 지도나 공식 사이트를 확인하세요.</p>
+          <h4 class="ny-h bad">쉬는 곳 (확인됨)</h4>
+          <ul class="ny-rows">
+            <li><span>우치코 가미하가 저택 등 3관</span><b>12/29~1/2</b></li>
+            <li><span>도베야키 전통산업회관</span><b>12/29~1/1</b></li>
+            <li><span>유즈키성 자료관</span><b>12/29~1/3</b></li>
+            <li><span>봇짱 열차</span><b>12/30~1/3 운휴</b></li>
+            <li><span>나가사카</span><b>12/31~1/1</b></li>
+            <li><span>가도야 · 미쓰코시 · 마쓰모토키요시 오카이도점</span><b>1/1</b></li>
+            <li><span>관광열차 이요나다 모노가타리</span><b>1/1~1/15 운행 없음</b></li>
+          </ul>
+          <h4 class="ny-h good">여는 곳 (확인됨)</h4>
+          <ul class="ny-rows">
+            <li><span>도고 온천 3관</span><b>영업</b></li>
+            <li><span>마쓰야마성</span><b>1/1~3 「오시로노 오쇼가쓰」 행사</b></li>
+            <li><span>언덕 위의 구름 박물관</span><b>1/3까지 무휴</b></li>
+            <li><span>10 FACTORY 도고점</span><b>12/31 9~18시 · 1/1~3 9~21시</b></li>
+            <li><span>오즈성·가류산소 · 돈키호테 · 이오리 · 에미풀</span><b>연중무휴</b></li>
+          </ul>
           <ul class="guide-list">
-            <li class="bad"><b>쉬는 곳 (확인됨):</b> 우치코 가미하가 저택 등 3관 12/29~1/2 · 도베야키 전통산업회관 12/29~1/1 · 유즈키성 자료관 12/29~1/3 · 봇짱 열차 12/30~1/3 운휴 · 가도야 1/1 · 미쓰코시 1/1 · 마쓰모토키요시 오카이도점 1/1 · 나가사카 12/31~1/1 · 관광열차 이요나다 모노가타리 1/1~1/15 운행 없음</li>
-            <li class="good"><b>여는 곳 (확인됨):</b> 도고 온천 3관 · 마쓰야마성(1/1~3 「오시로노 오쇼가쓰」 행사) · 언덕 위의 구름 박물관(1/3까지 무휴) · 오즈성·가류산소(연중무휴) · 10 FACTORY 도고점(12/31 9~18시, 1/1~3 9~21시) · 돈키호테 · 이오리 · 에미풀(연중무휴)</li>
             <li><b>새해 풍경:</b> 1월 1일 0시부터 이사니와 신사 첫 참배(1~3일 11~14시 혼잡) · 카라쿠리 시계 12/28~1/5 30분마다 · 1월 1일 시로야마 등산 마라톤 · 12/31 밤 해넘이 소바 · 백화점 첫 세일은 보통 1월 2일부터</li>
             <li><b>교통:</b> JR과 전차는 연말연시에 휴일 시간표로 다닐 수 있습니다. 시모나다·오즈 열차 시간은 전날 다시 확인하세요.</li>
           </ul>
@@ -901,6 +930,23 @@ button,a{-webkit-tap-highlight-color:transparent}
             <button type="button" class="btn sm" data-act="hotel-here"><svg class="ico sm"><use href="#i-nav"/></svg>지금 위치를 숙소로</button>
             <button type="button" class="btn sm" data-act="hotel-reset" id="hotelResetBtn">기본 숙소로 되돌리기</button>
           </div>
+        </div>
+
+        <div class="panel" id="gmapPanel">
+          <h3><svg class="ico"><use href="#i-map"/></svg>구글 지도에 장소 담기</h3>
+          <p style="margin-top:6px">이 앱의 장소를 구글 '내 지도'로 만들어 두면, 구글 지도 앱에서도 분류별 색 핀으로 한꺼번에 볼 수 있습니다.</p>
+          <div class="actions" style="margin-top:10px">
+            <a class="btn primary" id="myMapsGo" target="_blank" rel="noopener" hidden><svg class="ico sm"><use href="#i-map"/></svg>구글 지도에서 모두 보기</a>
+            <button type="button" class="btn" data-act="kml"><svg class="ico sm"><use href="#i-down"/></svg>장소 파일(KML) 받기</button>
+          </div>
+          <p class="sub-h">처음 한 번만, 컴퓨터에서</p>
+          <ol class="steps">
+            <li>위 버튼으로 장소 파일을 받습니다.</li>
+            <li>컴퓨터 브라우저에서 <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">구글 내 지도</a>를 열고 [새 지도 만들기]를 누릅니다. 폰에서는 내 지도를 만들 수 없습니다.</li>
+            <li>왼쪽 레이어의 [가져오기]를 눌러 받은 파일을 올립니다.</li>
+            <li>[공유]에서 링크가 있는 사람이 볼 수 있게 하고, 그 링크를 일행에게 보냅니다.</li>
+          </ol>
+          <p class="src" style="margin-top:8px">지도를 만든 사람은 폰 구글 지도 앱의 [나] → [지도]에서 볼 수 있습니다. 일행은 받은 링크나 위의 [구글 지도에서 모두 보기]로 엽니다. 내 지도에 담긴 내용은 파일을 받은 날 기준이니, 최신 요금·시간은 이 앱에서 확인하세요.</p>
         </div>
 
         <div class="panel">
@@ -1551,7 +1597,7 @@ function est(a, b){
   const drive = d < 8000 ? Math.round(d/1000*3 + 4) : Math.round(d/1000*0.8 + 8);
   return {d, walk, drive};
 }
-function fmtKm(m){ return m < 1000 ? (Math.max(50, Math.round(m/50)*50)) + 'm' : (m/1000).toFixed(m < 10000 ? 1 : 0) + 'km'; }
+function fmtKm(m){ return m < 975 ? (Math.max(50, Math.round(m/50)*50)) + 'm' : (m/1000).toFixed(m < 10000 ? 1 : 0) + 'km'; }
 function distText(from, to){
   const e = est(from, to);
   return e.walk <= 30 ? `도보 <b>${e.walk}분</b>` : `<b>${fmtKm(e.d)}</b> · 차로 ${e.drive}분`;
@@ -1791,7 +1837,7 @@ function pinIcon(p){
   return L.divIcon({className:'pin-wrap', iconSize:[s,h], iconAnchor:[s/2,h], html:`<span class="${cls.join(' ')}" style="--c:var(${catVar(p)})"><span class="drop"></span><b>${pinLabel(p)}</b></span>`});
 }
 // Below this zoom, pins closer than CLUSTER_PX on screen merge into one "N곳" bubble.
-const CLUSTER_MAX_Z = 15, CLUSTER_PX = 42;
+const CLUSTER_MAX_Z = 15, CLUSTER_PX = 48;
 function clusterPins(list){
   const z = map.getZoom(), groups = [];
   list.forEach(p => {
@@ -1800,6 +1846,17 @@ function clusterPins(list){
     const g = !solo && groups.find(g => !g.solo && g.pt.distanceTo(pt) < CLUSTER_PX);
     if (g) g.items.push(p); else groups.push({pt, solo, items:[p]});
   });
+  // A bubble sits at the middle of its pins, so neighbouring bubbles can still land on top of each other: merge until none do.
+  const ctr = g => map.project(L.latLngBounds(g.items.map(p => [p.lat, p.lng])).getCenter(), z);
+  for (let again = true; again;){
+    again = false;
+    const free = groups.filter(g => !g.solo);
+    outer: for (let i = 0; i < free.length; i++) for (let j = i + 1; j < free.length; j++){
+      if (ctr(free[i]).distanceTo(ctr(free[j])) < CLUSTER_PX){
+        free[i].items.push(...free[j].items); groups.splice(groups.indexOf(free[j]), 1); again = true; break outer;
+      }
+    }
+  }
   return groups;
 }
 function drawPins(){
@@ -1807,7 +1864,9 @@ function drawPins(){
   layers.pins.clearLayers(); markers = {};
   const show = new Set(filtered().map(p => p.id));
   const list = PLACES.filter(p => p.cat === 'BASECAMP' || show.has(p.id) || p.id === ui.sel);
-  clusterPins(list).forEach(g => {
+  const z = map.getZoom(), groups = clusterPins(list);
+  const pins = groups.filter(g => g.items.length === 1).map(g => g.pt.subtract(L.point(0, 18)));
+  groups.forEach(g => {
     if (g.items.length === 1){
       const p = g.items[0];
       const m = L.marker([p.lat, p.lng], {icon:pinIcon(p), title:`${idTag(p)}${p.ko}`, alt:p.ko, riseOnHover:true,
@@ -1817,7 +1876,10 @@ function drawPins(){
       return;
     }
     const b = L.latLngBounds(g.items.map(p => [p.lat, p.lng])), n = g.items.length;
-    const m = L.marker(b.getCenter(), {title:g.items.map(p => p.ko).join(', '), alt:`장소 ${n}곳`, riseOnHover:true,
+    // Push the bubble off any single pin it would cover (a pin's body sits ~18px above its point).
+    let c = map.project(b.getCenter(), z);
+    pins.forEach(s => { const d = c.distanceTo(s); if (d < 40){ c = s.add((d ? c.subtract(s).divideBy(d) : L.point(0, 1)).multiplyBy(40)); } });
+    const m = L.marker(map.unproject(c, z), {title:g.items.map(p => p.ko).join(', '), alt:`장소 ${n}곳`, riseOnHover:true,
       icon:L.divIcon({className:'pin-wrap', iconSize:[46,32], iconAnchor:[23,16], html:`<span class="pin-cluster">${n}<small>곳</small></span>`})}).addTo(layers.pins);
     m.on('click', () => map.flyToBounds(b, {padding:[70,70], duration:.6, maxZoom:CLUSTER_MAX_Z}));
   });
@@ -1852,8 +1914,10 @@ function drawCourse(fit){
   if (!c) return;
   L.polyline(c.coords, {className:'lf-course-case', weight:10, interactive:false}).addTo(layers.course);
   const line = L.polyline(c.coords, {className:`lf-course k-${c.key}`, weight:5, dashArray: c.kind === 'walk' ? null : '10 8', interactive:false}).addTo(layers.course);
-  const end = (ll, t, e) => L.marker(ll, {interactive:false, keyboard:false, zIndexOffset:1500, icon:L.divIcon({className:'pin-wrap', iconSize:[22,22], iconAnchor:[11,11], html:`<span class="mk-end${e ? ' e' : ''}">${t}</span>`})}).addTo(layers.course);
-  end(c.coords[0], 'S', false); end(c.coords[c.coords.length-1], 'E', true);
+  const end = (ll, t, e) => L.marker(ll, {interactive:false, keyboard:false, zIndexOffset:1500, icon:L.divIcon({className:'pin-wrap', iconSize:[t.length > 2 ? 74 : 42, 24], iconAnchor:[t.length > 2 ? 37 : 21, 12], html:`<span class="mk-end${e ? ' e' : ''}">${t}</span>`})}).addTo(layers.course);
+  // Loop courses start and finish at the same spot: one marker instead of two stacked ones.
+  const a = c.coords[0], z = c.coords[c.coords.length-1];
+  if (map.distance(a, z) < 80) end(a, '출발·도착', true); else { end(a, '출발', false); end(z, '도착', true); }
   if (fit) map.flyToBounds(line.getBounds(), {padding:[60,60], duration:.7, maxZoom:16});
 }
 function fitAll(){
@@ -1949,6 +2013,13 @@ function initMiniDefs(){
     <path id="mm-land" d="${geo(MAPDATA.land)}"/><path id="mm-park" d="${MAPDATA.parks.map(pk => geo(pk.g)).join('')}"/>
     <path id="mm-river" d="${(MAPDATA.rivers || []).map(mmPath).join('')}"/></defs></svg>`);
 }
+// [2,3,4] → "2–4", [1,5] → "1·5", ['출발','도착'] → "출발·도착"
+function mmLabel(ts){
+  if (!ts.every(t => typeof t === 'number')) return ts.join('·');
+  const out = [];
+  ts.forEach(n => { const last = out[out.length - 1]; if (last && n === last[1] + 1) last[1] = n; else out.push([n, n]); });
+  return out.map(([a, b]) => a === b ? a : b === a + 1 ? `${a}·${b}` : `${a}–${b}`).join('·');
+}
 // lines: [{pts:[[lat,lng],…], dash}], marks: [{ll, t, end}]
 function miniMap(lines, marks){
   const xy = [...lines.flatMap(l => l.pts), ...marks.map(m => m.ll)].map(mmXY);
@@ -1959,11 +2030,22 @@ function miniMap(lines, marks){
   let w = Math.max(x1 - x0, 20), h = Math.max(y1 - y0, 10);
   w *= 1.3; h *= 1.3;
   if (w / h < 2) w = h * 2; else h = w / 2;
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, r = w * .024;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, r = w * .032, fs = r * 1.15;
   const vb = [cx - w / 2, cy - h / 2, w, h].map(v => v.toFixed(1)).join(' ');
   const ln = lines.map(l => `<path class="mm-case" d="${mmPath(l.pts)}"/><path class="mm-line${l.dash ? ' dash' : ''}" d="${mmPath(l.pts)}"/>`).join('');
-  const mk = marks.map(m => { const [x, y] = mmXY(m.ll).map(v => v.toFixed(1));
-    return `<circle class="mm-dot${m.end ? ' e' : ''}" cx="${x}" cy="${y}" r="${r.toFixed(2)}"/><text x="${x}" y="${y}" font-size="${(r * 1.15).toFixed(2)}">${m.t}</text>`; }).join('');
+  // Marks that would overlap share one pill ("2–4", "출발·도착") so every label stays readable.
+  const groups = [];
+  marks.forEach(m => {
+    const [x, y] = mmXY(m.ll), g = groups.find(g => Math.hypot(g.x - x, g.y - y) < r * 2.4);
+    if (g){ g.ms.push(m); g.x = (g.x * (g.ms.length - 1) + x) / g.ms.length; g.y = (g.y * (g.ms.length - 1) + y) / g.ms.length; }
+    else groups.push({x, y, ms:[m]});
+  });
+  const mk = groups.map(g => {
+    const t = mmLabel(g.ms.map(m => m.t));
+    const pw = Math.max(r * 2, [...t].reduce((a, ch) => a + (ch < '\u0080' ? .62 : 1), 0) * fs + r * 1.1);
+    return `<rect class="mm-dot${g.ms.some(m => m.end) ? ' e' : ''}" x="${(g.x - pw / 2).toFixed(1)}" y="${(g.y - r).toFixed(1)}" width="${pw.toFixed(1)}" height="${(r * 2).toFixed(1)}" rx="${r.toFixed(2)}"/>`
+      + `<text x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" font-size="${fs.toFixed(2)}">${esc(t)}</text>`;
+  }).join('');
   return `<svg class="minimap" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="${vb.split(' ')[0]}" y="${vb.split(' ')[1]}" width="${w}" height="${h}" class="mm-water"/>
     <use href="#mm-land" class="mm-land"/><use href="#mm-park" class="mm-park"/><use href="#mm-river" class="mm-river"/>${ln}${mk}</svg>`;
 }
@@ -2048,7 +2130,7 @@ function routeHTML(){
       ${r.length ? `<button type="button" class="btn sm" data-act="route-clear">${icon('i-trash','sm')}비우기</button>` : ''}
     </div>`;
   if (!r.length){
-    return `<div class="day-head"><p class="eyebrow">My route</p><h2>내 동선</h2></div>${modeSeg}${quick}
+    return `<div class="day-head"><p class="eyebrow">아직 담은 장소 없음</p><h2>내 동선</h2></div>${modeSeg}${quick}
       <div class="empty" style="margin-top:14px"><strong>아직 담긴 장소가 없습니다</strong><span>장소 카드의 [동선 추가]를 누르거나 추천 일정을 불러오세요.</span>
       <div class="actions">${DAYS.map((d, i) => `<button type="button" class="btn" data-act="load-day" data-day="${i}">${d.day} 불러오기</button>`).join('')}</div></div>`;
   }
@@ -2065,7 +2147,7 @@ function routeHTML(){
       </div></li>`;
     if (i < r.length - 1){ const e = est(p, P[r[i+1]]); total += e.d; rows += legRow(p, P[r[i+1]], MODE_LEG[state.mode], ''); }
   });
-  return `<div class="day-head"><p class="eyebrow">My route · ${r.length}곳 · 총 이동 약 ${fmtKm(total)}</p><h2>내 동선</h2>
+  return `<div class="day-head"><p class="eyebrow">${r.length}곳 · 총 이동 약 ${fmtKm(total)}</p><h2>내 동선</h2>
       <button type="button" class="mm-btn" data-act="route-map" aria-label="내 동선 지도에서 크게 보기">${stopsMini(r)}<span class="mm-hint">${icon('i-map','sm')}크게 보기</span></button>
       <p class="desc">순서는 화살표로 바꿀 수 있고, 지도에는 점선으로 표시됩니다. 최대 12곳까지 담을 수 있습니다.</p></div>
     ${modeSeg}${quick}
@@ -2095,7 +2177,7 @@ function renderCourses(){
       <h3>${esc(c.name)}</h3>
       <div class="facts"><span class="chip">${icon(c.kind === 'bike' ? 'i-bike' : c.kind === 'walk' ? 'i-walk' : 'i-run','sm')}${esc(c.dist)}</span><span class="chip">${esc(c.level)}</span></div>
       <button type="button" class="mm-btn" data-act="show-course" data-course="${c.id}" aria-label="${esc(c.name)} 지도에서 크게 보기">
-        ${miniMap([{pts:c.coords, dash:c.kind !== 'walk'}], [{ll:c.coords[0], t:'S'}, {ll:c.coords[c.coords.length - 1], t:'E', end:true}])}<span class="mm-hint">${icon('i-map','sm')}크게 보기</span></button>
+        ${miniMap([{pts:c.coords, dash:c.kind !== 'walk'}], [{ll:c.coords[0], t:'출발'}, {ll:c.coords[c.coords.length - 1], t:'도착', end:true}])}<span class="mm-hint">${icon('i-map','sm')}크게 보기</span></button>
       <p>${esc(c.summary)}</p>
       <p class="note">${esc(c.tip)}</p>
       <div class="actions">
@@ -2453,6 +2535,46 @@ function addExpense(){
   saveState(); renderExp(); toast('지출을 기록했습니다');
 }
 
+/* =================== GOOGLE MY MAPS =================== */
+// Share link of the My Maps map made from the KML below. Once set, "구글 지도에서 모두 보기" buttons appear.
+const MYMAPS_URL = '';
+const kmlEsc = v => String(v ?? '').replace(/[<>&]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;'})[c]);
+// CSS #RRGGBB → KML aabbggrr, so each category keeps its app colour in My Maps.
+function kmlColor(v){
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(v).trim().replace('#', '').toLowerCase();
+  return /^[0-9a-f]{6}$/i.test(hex) ? 'ff' + hex.slice(4, 6) + hex.slice(2, 4) + hex.slice(0, 2) : 'ff1c3dbe';
+}
+// One layer, no <Folder>s: My Maps may drop folder structure on import. Category lives in the style and the 분류 column.
+function buildKml(){
+  const styles = CATS.filter(c => !['ALL', 'FAV'].includes(c.id)).map(c =>
+    `<Style id="c-${c.id}"><IconStyle><color>${kmlColor(c.v)}</color><scale>1</scale><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>`).join('\n');
+  const data = (k, v) => v ? `<Data name="${k}"><value>${kmlEsc(v)}</value></Data>` : '';
+  const marks = PLACES.map(p => {
+    const desc = [p.sub, p.en, p.must && '핵심: ' + p.must, p.resLabel && '예약: ' + p.resLabel, p.caution && '주의: ' + p.caution].filter(Boolean).join('\n');
+    return `<Placemark><name>${kmlEsc(p.ko)}</name><description>${kmlEsc(desc)}</description><styleUrl>#c-${p.cat}</styleUrl>
+<ExtendedData>${data('분류', CAT[p.cat] && CAT[p.cat].label)}${data('원어', p.en)}${data('주소', p.hood)}</ExtendedData>
+<Point><coordinates>${p.lng},${p.lat},0</coordinates></Point></Placemark>`;
+  }).join('\n');
+  const note = `${APP_NAME} 장소 ${PLACES.length}곳 (${new Date().toLocaleDateString('ko-KR')}에 받음). 최신 요금·운영 시간은 앱에서 확인하세요: ${location.origin + location.pathname}`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>${kmlEsc(APP_NAME)} 장소</name>
+<description>${kmlEsc(note)}</description>
+${styles}
+${marks}
+</Document></kml>`;
+}
+function downloadKml(){
+  const url = URL.createObjectURL(new Blob([buildKml()], {type:'application/vnd.google-earth.kml+xml'}));
+  const a = document.createElement('a'); a.href = url; a.download = 'matsuyama-places.kml';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('장소 파일을 받았습니다. 컴퓨터에서 구글 내 지도로 가져오세요');
+}
+function initMyMaps(){
+  ['#myMapsGo', '#myMapsGo2'].forEach(sel => { const a = $(sel); a.hidden = !MYMAPS_URL; if (MYMAPS_URL) a.href = MYMAPS_URL; });
+}
+
 /* =================== INSTALL TIP =================== */
 let installEvt = null;
 function initInstallTip(){
@@ -2526,6 +2648,7 @@ document.addEventListener('click', e => {
     case 'copy': copyText(P[id].q, '주소'); break;
     case 'copy-num': copyText(a.dataset.n, '번호'); break;
     case 'show-course': showCourse(a.dataset.course); break;
+    case 'kml': downloadKml(); break;
     case 'hide-course': ui.course = 'NONE'; drawCourse(false); break;
     case 'basemap': state.basemap = a.dataset.map; saveState(); renderBasemapSeg(); if (map) setBasemap(state.basemap); break;
     case 'sheet-min': ui.sheetMin = !ui.sheetMin; renderSheet(); break;
@@ -2664,6 +2787,7 @@ window.addEventListener('resize', () => { clearTimeout(rzTimer); rzTimer = setTi
     if (document.fonts) document.fonts.ready.then(() => { if (window.scrollY === y) restoreScroll(resume); });
   }
   initInstallTip();
+  initMyMaps();
 })();
 </script>
 

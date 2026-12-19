@@ -1,5 +1,5 @@
 // Bump this when you deploy changes so installed copies pick up the new version.
-const VERSION = 'mt-guide-v1';
+const VERSION = 'mt-guide-v2';
 // Map tiles live in their own cache so they survive version bumps; capped to keep storage small.
 const TILES = 'mt-tiles-v1';
 const TILE_MAX = 800;
