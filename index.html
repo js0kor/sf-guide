@@ -1242,13 +1242,14 @@ h1,h2,.sec,.panel h3,.course-card h3,.day-head h2,.ny-h,.num-d{font-family:var(-
 
         <div class="panel" id="talkPanel">
           <h3><svg class="ico"><use href="#i-talk"/></svg>일본어 회화</h3>
-          <p class="note">문장을 누르면 점원에게 보여 줄 큰 글자가 나옵니다. 스피커를 누르면 휴대폰이 일본어로 읽습니다. 장소별 문장은 각 장소의 상세에 있습니다.</p>
+          <p class="note">문장을 누르면 점원에게 보여 줄 큰 글자가 나옵니다. 스피커를 누르면 일본어 음성이 나옵니다. 장소별 문장은 각 장소의 상세에 있습니다.</p>
           <div id="talkList"></div>
         </div>
 
         <div class="panel" id="aboutPanel">
           <h3><svg class="ico"><use href="#i-info"/></svg>이 가이드의 정보 기준</h3>
           <p class="src" style="margin-top:8px">요금·운영 정보는 2026년 12월 27일에 공식 사이트와 최근 자료로 확인했습니다. 가격, 운영 시간, 휴무, 예약 정책은 바뀔 수 있으니 방문 전 구글 지도나 공식 사이트에서 확인하세요. 거리와 시간은 직선거리에 보정치를 곱한 추정입니다.</p>
+          <p class="src" style="margin-top:8px">일본어 회화 음성: <a href="https://voicevox.hiroshiba.jp/" target="_blank" rel="noopener">VOICEVOX:九州そら</a> (합성 음성)</p>
           <p class="src" style="margin-top:8px">지도: Esri, HERE, Garmin, © OpenStreetMap contributors (지도 타일·해안선·공원·하천). 주요 확인처: <a href="https://dogo.jp/ko/" target="_blank" rel="noopener">도고 온천</a>, <a href="https://www.matsuyamajo.jp/guide/" target="_blank" rel="noopener">마쓰야마성</a>, <a href="https://www.iyotetsu.co.jp/railbus/guide/" target="_blank" rel="noopener">이요테쓰 이용 안내</a>, <a href="https://matsuyama-air-int.jp/timetable/" target="_blank" rel="noopener">마쓰야마 공항 국제선</a>, <a href="https://shimanami-cycle.or.jp/rental/rental/" target="_blank" rel="noopener">시마나미 렌털 사이클</a>, <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">관광청 면세 제도</a>, <a href="https://overseas.mofa.go.kr/jp-hiroshima-ko/wpge/m_1657/contents.do" target="_blank" rel="noopener">주히로시마 총영사관</a>, <a href="https://matsuyama-sightseeing.com/?lang=ko" target="_blank" rel="noopener">마쓰야마시 관광 (한국어)</a>.</p>
         </div>
       </div></div>
@@ -3456,13 +3457,24 @@ function phraseRows(list){
 }
 // A toast would sit under the open card, so the message goes into the card itself.
 function sayFail(msg){ const c = $('#sayCard'); if (c.open) $('.mean', c).textContent = msg; else toast(msg); }
-// The phone's own Japanese voice reads the line; it works offline where the voice is installed.
+// Each line has a recorded file, named after a hash of its text (FNV-1a, same as make.py).
+function voiceKey(t){ let h = 0x811c9dc5; for (const c of t) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }
+const player = new Audio();
+let sayNo = 0;
 function speak(ja){
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined'){ sayFail('이 브라우저는 소리로 읽어 주지 못합니다. 글자를 보여 주세요'); return; }
-  const u = new SpeechSynthesisUtterance(ja), v = speechSynthesis.getVoices().find(x => /^ja/i.test(x.lang));
-  u.lang = 'ja-JP'; u.rate = .85; if (v) u.voice = v;
+  const no = ++sayNo;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  player.src = `audio/${voiceKey(ja)}.m4a`;
+  player.play().catch(e => { if (no === sayNo && e.name !== 'AbortError') speakPhone(ja); });
+}
+// Fallback when the file cannot be loaded: the phone's own voice, skipping the robotic ones iOS lists first.
+function speakPhone(ja){
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined'){ sayFail('소리를 불러오지 못했습니다. 글자를 보여 주세요'); return; }
+  const u = new SpeechSynthesisUtterance(ja), vs = speechSynthesis.getVoices().filter(x => /^ja/i.test(x.lang));
+  const v = vs.find(x => /Google|Siri|premium|enhanced|O-Ren|Nanami/i.test(x.name + x.voiceURI)) || vs.find(x => /Kyoko|Otoya|Hattori/i.test(x.name));
+  u.lang = 'ja-JP'; u.rate = .95; if (v) u.voice = v;
   u.onerror = e => { if (!/cancel|interrupt/.test(e.error)) sayFail('소리를 내지 못했습니다. 글자를 보여 주세요'); };
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  speechSynthesis.speak(u);
 }
 // Full-screen card to hold up to staff.
 function showPhrase({ja, say, ko}){
@@ -4168,6 +4180,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const hadSW = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW) toast(`${APP_NAME}가 새 버전으로 업데이트됐어요`); });
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  // Save the phrase recordings in the background so they play offline.
+  navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('voice')).catch(() => {});
 }
 </script>
 </body>
