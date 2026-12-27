@@ -6,7 +6,9 @@ A Matsuyama (Ehime, Japan) travel guide that installs to your phone's home scree
 
 ## Features
 - Today screen: next stop with one-tap directions, sunset time, places to call, and shortcuts
+- Paper-ticket design: the next stop is a boarding pass, and each place you visit gets a stamp
 - Compact place list; tapping a place opens a details sheet
+- Short Japanese phrases for every place, with Hangul pronunciation, a large card to show staff, and text-to-speech
 - Interactive map with places, categories, and distances from the hotel and Dogo Onsen
 - Reopens where you left off after a trip to Google Maps
 - Suggested 4-night / 5-day itinerary as a timed checklist, and a custom route planner
@@ -25,6 +27,7 @@ A Matsuyama (Ehime, Japan) travel guide that installs to your phone's home scree
 - `index.html`: the app (map data embedded)
 - `manifest.webmanifest`: app name, icons, and full-screen settings
 - `sw.js`: service worker for offline caching
+- `fonts/`: Do Hyeon subset for headings (SIL Open Font License, see `fonts/OFL.txt`)
 - `icons/`: home screen icons (`icon.svg` is the vector source)
 - `.claude/`: Claude Code project setup (instructions, checker hook, fact-checker agent, release, add-place and apple-design skills)
 

@@ -1,10 +1,10 @@
 // Bump this when you deploy changes so installed copies pick up the new version.
-const VERSION = 'mt-guide-v4';
+const VERSION = 'mt-guide-v5';
 // Map tiles live in their own cache so they survive version bumps; capped to keep storage small.
 const TILES = 'mt-tiles-v1';
 const TILE_MAX = 800;
 const CORE = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html', './manifest.webmanifest', './fonts/dohyeon.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'
 ];
