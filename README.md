@@ -12,7 +12,8 @@ A Matsuyama (Ehime, Japan) travel guide that installs to your phone's home scree
 - Price calculator for Japan's consumption tax (10% / 8%, tax-included or not) with a live JPY→KRW rate
 - Local time with today's sunrise and sunset (for sunset spots like Shimonada Station)
 - Emergency contacts, onsen etiquette, transport fares, weather, and a packing checklist
-- Group expense splitting: log who paid what and get the minimal set of transfers to settle up
+- Step-by-step guide to Japan's tax-free refund system (the rules that started in November 2026)
+- Place filters by category, then by type (sushi, ramen, vintage shops and so on)
 - Trip dates with a D-day countdown and today's suggested itinerary
 - Changeable hotel location (search by name or use current location)
 - Install prompt for iPhone and Android
@@ -23,7 +24,7 @@ A Matsuyama (Ehime, Japan) travel guide that installs to your phone's home scree
 - `manifest.webmanifest`: app name, icons, and full-screen settings
 - `sw.js`: service worker for offline caching
 - `icons/`: home screen icons (`icon.svg` is the vector source)
-- `.claude/`: Claude Code project setup (instructions, checker hook, fact-checker agent, release and add-place skills)
+- `.claude/`: Claude Code project setup (instructions, checker hook, fact-checker agent, release, add-place and apple-design skills)
 
 ## Install on your phone
 - **iPhone:** open the link in Safari → Share → "Add to Home Screen"
@@ -55,7 +56,7 @@ After editing `index.html`, bump `VERSION` in `sw.js` (e.g. `mt-guide-v1` → `m
 If the home screen icon or name doesn't update on a phone, remove the app from the home screen and add it again.
 
 ## Notes
-- Favorites, visited places, routes, checklists, and expenses are saved on each device only (no cross-device sync).
+- Favorites, visited places, routes, and checklists are saved on each device only (no cross-device sync).
 - Hotel search uses OpenStreetMap Nominatim; exchange rates come from open.er-api.com.
 - Offline map shapes © OpenStreetMap contributors.
 - The app UI is in Korean.

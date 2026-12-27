@@ -1,5 +1,5 @@
 // Bump this when you deploy changes so installed copies pick up the new version.
-const VERSION = 'mt-guide-v2';
+const VERSION = 'mt-guide-v3';
 // Map tiles live in their own cache so they survive version bumps; capped to keep storage small.
 const TILES = 'mt-tiles-v1';
 const TILE_MAX = 800;
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.host === 'tile.openstreetmap.org' || url.host === 'server.arcgisonline.com') { e.respondWith(tile(req)); return; }
-  const cacheable = url.origin === location.origin || /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(url.host);
+  const cacheable = url.origin === location.origin || /cdnjs\.cloudflare\.com/.test(url.host);
   if (!cacheable) return;
   // Pages: network first (fresh content). Everything else: cache first (fast, works offline).
   if (req.mode === 'navigate') {
