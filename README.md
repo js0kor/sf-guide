@@ -5,9 +5,11 @@ A Matsuyama (Ehime, Japan) travel guide that installs to your phone's home scree
 **Live:** https://js0kor.github.io/sf-guide/ (the repository started as a San Francisco guide; that version lives in the git history)
 
 ## Features
+- Today screen: next stop with one-tap directions, sunset time, places to call, and shortcuts
+- Compact place list; tapping a place opens a details sheet
 - Interactive map with places, categories, and distances from the hotel and Dogo Onsen
 - Reopens where you left off after a trip to Google Maps
-- Suggested 4-night / 5-day itinerary and a custom route planner
+- Suggested 4-night / 5-day itinerary as a timed checklist, and a custom route planner
 - Walking, running and cycling routes (including the Shimanami Kaido), plus bike rental info
 - Price calculator for Japan's consumption tax (10% / 8%, tax-included or not) with a live JPY→KRW rate
 - Local time with today's sunrise and sunset (for sunset spots like Shimonada Station)
